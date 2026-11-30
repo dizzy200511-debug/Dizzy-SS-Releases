@@ -1,0 +1,9 @@
+{
+  "version": "0.8.1",
+  "exeUrl": "https://github.com/dizzy200511-debug/Dizzy-SS-Releases/releases/download/v0.8.1/DizzySS.exe",
+  "sha256": "d07e577114f085f286ae5931f5c1083922ac5fb17cd3d2795643da41237a1d0f",
+  "size": 77457449,
+  "minVersion": null,
+  "notes": "Stage 8b/8c: signatures off the exe, build check, capture mode (#10)",
+  "published": "2026-11-30T17:20:23.6987846Z"
+}
