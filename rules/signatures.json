@@ -1,0 +1,90 @@
+// Seed signatures for stage 2: only well-known public clients and generic module names.
+// The real list is collected in VM testing (stage 8) and shipped signed (stage 7).
+// Findings show the id and name only, never these patterns.
+{
+  "version": "2026.11.30-seed",
+  "clients": [
+    { "id": "C-001", "name": "Meteor Client", "packages": [ "meteordevelopment/meteorclient/" ], "modIds": [ "meteor-client" ], "jarNames": [ "meteor-client", "meteorclient" ], "configFolders": [ "meteor-client" ], "logStrings": [ "meteor-client", "Meteor Client" ] },
+    { "id": "C-002", "name": "Wurst", "packages": [ "net/wurstclient/" ], "modIds": [ "wurst" ], "jarNames": [ "wurst" ], "configFolders": [ "wurst" ], "logStrings": [ "Wurst Client", "wurstclient" ] },
+    { "id": "C-003", "name": "LiquidBounce", "packages": [ "net/ccbluex/liquidbounce/" ], "modIds": [ "liquidbounce" ], "jarNames": [ "liquidbounce" ], "configFolders": [ "LiquidBounce", "LiquidBounce-1.8" ], "logStrings": [ "LiquidBounce" ] },
+    { "id": "C-004", "name": "KAMI / KAMI Blue", "packages": [ "me/zeroeightsix/kami/" ], "modIds": [ "kamiblue", "kami" ], "jarNames": [ "kamiblue", "kami-blue" ], "configFolders": [ "kamiblue", "KAMI" ], "logStrings": [ "KAMI Blue" ] },
+    { "id": "C-005", "name": "Lambda", "packages": [ "com/lambda/client/" ], "modIds": [ "lambda" ], "jarNames": [ "lambda-client" ], "configFolders": [ "lambda" ], "logStrings": [ "Lambda Client" ] },
+    { "id": "C-006", "name": "RusherHack", "packages": [ "org/rusherhack/" ], "modIds": [ "rusherhack" ], "jarNames": [ "rusherhack" ], "configFolders": [ "rusherhack" ], "logStrings": [ "RusherHack" ] },
+    { "id": "C-007", "name": "ThunderHack", "packages": [ "thunder/hack/" ], "modIds": [ "thunderhack" ], "jarNames": [ "thunderhack" ], "configFolders": [ "ThunderHackRecode", "ThunderHack" ], "logStrings": [ "ThunderHack" ] },
+    { "id": "C-008", "name": "Aristois", "packages": [ "me/aristois/" ], "modIds": [ "aristois" ], "jarNames": [ "aristois" ], "configFolders": [ "Aristois" ], "logStrings": [ "Aristois" ] },
+    { "id": "C-009", "name": "Future", "packages": [ "net/futureclient/" ], "modIds": [ "future" ], "jarNames": [ "futureclient", "future-client" ], "configFolders": [ "Future" ], "logStrings": [ "Future Client" ] },
+    { "id": "C-010", "name": "Impact", "packages": [ "clientapi/", "me/zero/impact/" ], "modIds": [ "impact" ], "jarNames": [ "impact-client" ], "configFolders": [ "Impact" ], "logStrings": [ "Impact Client" ] },
+    { "id": "C-011", "name": "Boze", "packages": [ "dev/boze/" ], "modIds": [ "boze" ], "jarNames": [ "boze" ], "configFolders": [ "boze" ], "logStrings": [ "Boze" ] },
+    { "id": "C-012", "name": "OyVey / Phobos family", "packages": [ "me/alpha432/oyvey/", "me/earth/phobos/" ], "modIds": [ "oyvey", "phobos" ], "jarNames": [ "oyvey", "phobos" ], "configFolders": [ "oyvey", "phobos" ], "logStrings": [ "OyVey", "Phobos" ] }
+  ],
+  "modules": [
+    { "id": "M-001", "name": "Kill Aura", "patterns": [ "killaura", "aura" ], "distinctive": true },
+    { "id": "M-002", "name": "Aim Assist", "patterns": [ "aimassist", "aimbot" ], "distinctive": true },
+    { "id": "M-003", "name": "Auto Clicker", "patterns": [ "autoclicker", "autoclick" ], "distinctive": true },
+    { "id": "M-004", "name": "Trigger Bot", "patterns": [ "triggerbot" ], "distinctive": true },
+    { "id": "M-005", "name": "Crystal Aura", "patterns": [ "crystalaura", "autocrystal" ], "distinctive": true },
+    { "id": "M-006", "name": "Anchor Aura", "patterns": [ "anchoraura", "autoanchor" ], "distinctive": true },
+    { "id": "M-007", "name": "Anti Knockback", "patterns": [ "antiknockback", "antikb", "nokb" ], "distinctive": true },
+    { "id": "M-008", "name": "Scaffold", "patterns": [ "scaffold", "scaffoldwalk" ], "distinctive": true },
+    { "id": "M-009", "name": "Bed Aura", "patterns": [ "bedaura" ], "distinctive": true },
+    { "id": "M-010", "name": "W-Tap", "patterns": [ "wtap", "autowtap" ], "distinctive": true },
+    { "id": "M-011", "name": "Auto Pot", "patterns": [ "autopot" ], "distinctive": true },
+    { "id": "M-012", "name": "Reach", "patterns": [ "reach" ] },
+    { "id": "M-013", "name": "Velocity", "patterns": [ "velocity" ] },
+    { "id": "M-014", "name": "Hitboxes", "patterns": [ "hitboxes", "hitbox" ] },
+    { "id": "M-015", "name": "Flight", "patterns": [ "fly", "flight" ] },
+    { "id": "M-016", "name": "Speed", "patterns": [ "speed" ] },
+    { "id": "M-017", "name": "No Fall", "patterns": [ "nofall" ] },
+    { "id": "M-018", "name": "X-Ray / ESP", "patterns": [ "xray", "esp", "tracers", "storageesp", "playeresp" ] },
+    { "id": "M-019", "name": "Criticals", "patterns": [ "criticals" ] },
+    { "id": "M-020", "name": "Nuker", "patterns": [ "nuker" ] },
+    { "id": "M-021", "name": "Blink", "patterns": [ "blink" ] },
+    { "id": "M-022", "name": "Timer", "patterns": [ "timer" ] },
+    { "id": "M-023", "name": "No Slow", "patterns": [ "noslow", "noslowdown" ] },
+    { "id": "M-024", "name": "Auto Totem", "patterns": [ "autototem", "offhandtotem" ] },
+    { "id": "M-025", "name": "Fast Place", "patterns": [ "fastplace" ] },
+    { "id": "M-026", "name": "Jesus", "patterns": [ "jesus" ] },
+    { "id": "M-027", "name": "Spider", "patterns": [ "spider" ] }
+  ],
+  // Windows programs (stage 3). Memory tools and string cleaners only count if running now or run in the
+  // last few hours (rules: windows.memoryToolWindowHours). Version info catches renamed copies.
+  "programs": [
+    { "id": "P-001", "name": "Cheat Engine", "kind": "MemoryTool", "severity": "Strong", "exeNames": [ "cheatengine.exe", "cheatengine-x86_64.exe", "cheatengine-x86_64-sse4-avx2.exe", "cheatengine-i386.exe" ], "nameContains": [ "cheatengine" ], "productNames": [ "cheat engine" ] },
+    { "id": "P-002", "name": "Process Hacker", "kind": "MemoryTool", "exeNames": [ "processhacker.exe" ], "nameContains": [ "processhacker" ], "productNames": [ "process hacker" ] },
+    { "id": "P-003", "name": "System Informer", "kind": "MemoryTool", "exeNames": [ "systeminformer.exe" ], "nameContains": [ "systeminformer" ], "productNames": [ "system informer" ] },
+    { "id": "P-004", "name": "x64dbg debugger", "kind": "MemoryTool", "exeNames": [ "x64dbg.exe", "x32dbg.exe", "x96dbg.exe" ], "productNames": [ "x64dbg" ] },
+    { "id": "P-005", "name": "ReClass.NET", "kind": "MemoryTool", "exeNames": [ "reclass.net.exe" ], "nameContains": [ "reclass" ], "productNames": [ "reclass" ] },
+    { "id": "P-006", "name": "String cleaner", "kind": "StringCleaner", "nameContains": [ "stringcleaner", "stringremover", "stringdeleter", "strcleaner", "memorycleaner" ], "productNames": [ "string cleaner", "string remover" ] },
+    { "id": "P-007", "name": "Extreme Injector", "kind": "Injector", "nameContains": [ "extremeinjector" ], "productNames": [ "extreme injector" ] },
+    { "id": "P-008", "name": "Xenos injector", "kind": "Injector", "exeNames": [ "xenos.exe", "xenos64.exe" ] },
+    { "id": "P-009", "name": "Injector (by name)", "kind": "Injector", "nameContains": [ "injector" ] },
+    { "id": "P-010", "name": "Auto clicker", "kind": "AutoClicker", "nameContains": [ "autoclicker", "autoclick" ], "productNames": [ "auto clicker", "autoclicker" ] },
+    { "id": "P-011", "name": "CCleaner", "kind": "TraceCleaner", "exeNames": [ "ccleaner.exe", "ccleaner64.exe" ], "productNames": [ "ccleaner" ] },
+    { "id": "P-012", "name": "BleachBit", "kind": "TraceCleaner", "exeNames": [ "bleachbit.exe", "bleachbit_console.exe" ], "productNames": [ "bleachbit" ] },
+    { "id": "P-013", "name": "PrivaZer", "kind": "TraceCleaner", "exeNames": [ "privazer.exe" ], "productNames": [ "privazer" ] },
+    { "id": "P-014", "name": "Prefetch or trace cleaner (by name)", "kind": "TraceCleaner", "nameContains": [ "prefetchclean", "prefetchdelet", "traceclean", "tracecleaner", "logcleaner", "usncleaner", "journalclean" ] },
+    { "id": "P-015", "name": "Bypass or spoofer (by name)", "kind": "BypassTool", "nameContains": [ "ssbypass", "screensharebypass", "bypass", "spoofer", "hwidspoof", "selfdestruct", "selfdelete" ] }
+  ],
+  // Stage 5: strings found in the running game's memory. Client package names above are matched in memory too.
+  // The real list comes from VM testing (stage 8). S-000 is a harmless test: type it in Minecraft chat, then scan.
+  "memory": [
+    { "id": "S-000", "name": "Dizzy SS memory test", "severity": "Review", "test": true, "strings": [ "dizzyss-memory-test" ] }
+  ],
+  // Stage 5: cheat domains matched against the DNS cache (a sub-domain matches too). Auth and Api = strong,
+  // Website = weak. Starter list of public websites only; login and API servers come from VM testing (stage 8).
+  // D-000 is a harmless test: open https://example.com in a browser, then scan.
+  "domains": [
+    { "id": "D-000", "name": "Dizzy SS DNS test", "kind": "Website", "test": true, "domains": [ "example.com" ] },
+    { "id": "D-001", "name": "Meteor Client website", "kind": "Website", "domains": [ "meteorclient.com" ] },
+    { "id": "D-002", "name": "Wurst website", "kind": "Website", "domains": [ "wurstclient.net" ] },
+    { "id": "D-003", "name": "LiquidBounce website", "kind": "Website", "domains": [ "liquidbounce.net" ] },
+    { "id": "D-004", "name": "Aristois website", "kind": "Website", "domains": [ "aristois.net" ] },
+    { "id": "D-005", "name": "Future website", "kind": "Website", "domains": [ "futureclient.net" ] },
+    { "id": "D-006", "name": "Impact website", "kind": "Website", "domains": [ "impactclient.net" ] },
+    { "id": "D-007", "name": "RusherHack website", "kind": "Website", "domains": [ "rusherhack.org" ] },
+    { "id": "D-008", "name": "Vape website", "kind": "Website", "domains": [ "vape.gg" ] }
+  ],
+  "resourcePacks": [
+    { "id": "R-001", "name": "X-ray pack", "patterns": [ "xray", "x-ray", "x ray", "xrayultimate", "orexray" ] }
+  ]
+}

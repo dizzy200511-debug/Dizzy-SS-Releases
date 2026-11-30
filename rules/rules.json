@@ -1,0 +1,154 @@
+// Built-in rules for stage 2. Becomes the signed rules file in stage 7.
+// Paths: %APPDATA%, %LOCALAPPDATA%, %USERPROFILE% and %SYSTEMDRIVE% are expanded.
+{
+  "version": "2026.11.30-builtin",
+  "launchers": [
+    { "name": ".minecraft folder", "layout": "GameDir", "paths": [ "%APPDATA%\\.minecraft" ], "readLauncherProfiles": true },
+    { "name": "TLauncher", "layout": "GameDir", "paths": [ "%APPDATA%\\.tlauncher\\legacy\\Minecraft\\game" ] },
+    {
+      "name": "Prism Launcher", "layout": "Instances",
+      "paths": [ "%APPDATA%\\PrismLauncher\\instances", "%LOCALAPPDATA%\\Programs\\PrismLauncher\\instances" ],
+      "instanceDirConfigFile": "prismlauncher.cfg", "instanceDirConfigKey": "InstanceDir"
+    },
+    {
+      "name": "PolyMC", "layout": "Instances", "paths": [ "%APPDATA%\\PolyMC\\instances" ],
+      "instanceDirConfigFile": "polymc.cfg", "instanceDirConfigKey": "InstanceDir"
+    },
+    {
+      "name": "MultiMC", "layout": "Instances",
+      "paths": [
+        "%USERPROFILE%\\Desktop\\MultiMC\\instances", "%USERPROFILE%\\Downloads\\MultiMC\\instances",
+        "%USERPROFILE%\\Documents\\MultiMC\\instances", "%USERPROFILE%\\MultiMC\\instances",
+        "%SYSTEMDRIVE%\\MultiMC\\instances", "%LOCALAPPDATA%\\Programs\\MultiMC\\instances"
+      ],
+      "instanceDirConfigFile": "multimc.cfg", "instanceDirConfigKey": "InstanceDir"
+    },
+    { "name": "Modrinth App", "layout": "Instances", "paths": [ "%APPDATA%\\ModrinthApp\\profiles", "%APPDATA%\\com.modrinth.theseus\\profiles" ], "gameSubdirs": [] },
+    { "name": "CurseForge", "layout": "Instances", "paths": [ "%USERPROFILE%\\curseforge\\minecraft\\Instances" ], "gameSubdirs": [] },
+    { "name": "ATLauncher", "layout": "Instances", "paths": [ "%APPDATA%\\ATLauncher\\instances", "%USERPROFILE%\\ATLauncher\\instances" ], "gameSubdirs": [] },
+    { "name": "GDLauncher", "layout": "Instances", "paths": [ "%APPDATA%\\gdlauncher_next\\instances", "%APPDATA%\\gdlauncher_carbon\\data\\instances" ], "gameSubdirs": [ "instance" ] },
+    { "name": "Technic", "layout": "Instances", "paths": [ "%APPDATA%\\.technic\\modpacks" ], "gameSubdirs": [] },
+    { "name": "Lunar Client", "layout": "ModsSearch", "paths": [ "%USERPROFILE%\\.lunarclient\\profiles" ], "searchDepth": 4, "managedJarPattern": "-[0-9a-f]{12,16}\\.jar$" },
+    { "name": "Feather", "layout": "ModsFolders", "paths": [ "%APPDATA%\\.feather\\user-mods" ] },
+    { "name": "Badlion Client", "layout": "ModsSearch", "paths": [ "%APPDATA%\\.minecraft\\Badlion Client" ], "searchDepth": 2 },
+    { "name": "LabyMod", "layout": "GameDir", "paths": [ "%APPDATA%\\.minecraft\\labymod-neo" ] },
+    // Dawn keeps one folder per profile under auto-sync\groups (e.g. groups\default). The second rule
+    // searches the whole .dawn folder for any other mods folder; duplicates are dropped.
+    { "name": "Dawn Client", "layout": "Instances", "paths": [ "%APPDATA%\\.dawn\\auto-sync\\groups" ], "jarsInGameDir": true },
+    { "name": "Dawn Client", "layout": "ModsSearch", "paths": [ "%APPDATA%\\.dawn" ], "searchDepth": 5 }
+  ],
+  "extraLogDirs": [
+    "%USERPROFILE%\\.lunarclient\\logs",
+    "%APPDATA%\\.feather\\logs",
+    "%APPDATA%\\Badlion Client\\logs",
+    "%APPDATA%\\.dawn\\logs",
+    "%APPDATA%\\.minecraft\\launcher_log.txt"
+  ],
+  "mods": {
+    "modrinthLookup": true,
+    "maxDeepScanBytesPerJar": 50331648,
+    "maxNestedJarBytes": 16777216,
+    "libraryModIdPattern": "^(org|com|net|io|dev|me|de|gg|it|ca|club|xyz|javax|jakarta)_[a-z0-9]+_",
+    "builtInModIds": [
+      "java", "minecraft", "fabricloader", "fabric-loader", "quilt_loader", "quilt_base",
+      "forge", "neoforge", "mixinextras", "fml", "mcp", "javafml", "lowcodefml"
+    ],
+    "allowedSha1": []
+  },
+  "windows": {
+    "memoryToolWindowHours": 3,
+    "maxListedPrograms": 300,
+    "ignoreExeNames": [ "dizzyss.exe" ],
+    // A Prefetch folder with fewer files than this looks emptied (a normal PC has hundreds).
+    "prefetchMinFiles": 40,
+    // Odd places to run a program from, or for Java to open a jar from.
+    "suspiciousRunPaths": [ "\\$recycle.bin\\" ],
+    "suspiciousJarPaths": [ "\\downloads\\", "\\desktop\\", "\\appdata\\local\\temp\\", "\\$recycle.bin\\", "\\documents\\" ],
+    // A program that ran from here and is now gone is normal (updates, installers), so it isn't flagged.
+    "deletedOkPaths": [ "\\windows\\", "\\program files", "\\programdata\\package cache\\", "\\windowsapps\\" ]
+  },
+  // Stage 4: cleanup checks and the recently cleaned score.
+  "cleanup": {
+    "usnExtensions": [ ".jar", ".exe" ],
+    // A deleted or renamed .exe here is everyday churn (updates, installers, temp files): listed, not flagged.
+    "quietExePaths": [ "\\windows\\", "\\program files", "\\programdata\\", "\\appdata\\local\\temp\\", "\\windowsapps\\" ],
+    // Launchers swap these jars themselves.
+    "quietJarPaths": [ "\\libraries\\", "\\versions\\" ],
+    "maxListed": 200,
+    "eventLogs": [ "System", "Application", "Security" ],
+    "dnsMinEntries": 10,
+    "freshBootMinutes": 15,
+    "recentMinFiles": 5,
+    "jumpListMinFiles": 3,
+    // Each sign alone is a small flag; this many points together is strong evidence of a cleanup.
+    "signPoints": { "prefetch": 1, "usn": 1, "recyclebin": 1, "eventlogs": 1, "recent": 1, "dns": 1, "tracecleaner": 1 },
+    "strongAtPoints": 3
+  },
+  // Stage 5: checks on the running game (javaw). Read-only: memory is read, never written or injected into.
+  "gameProcess": {
+    "processNames": [ "javaw.exe", "java.exe" ],
+    // Text in a Java command line that marks it as a Minecraft client.
+    "gameMarkers": [
+      "net.minecraft.client.main.Main", "net.fabricmc.loader", "org.quiltmc.loader", "cpw.mods.bootstraplauncher",
+      "cpw.mods.modlauncher", "net.minecraftforge", "net.neoforged", "net.minecraft.launchwrapper", "org.prismlauncher.EntryPoint",
+      "org.multimc.EntryPoint", "com.moonsworth.lunar", "--accessToken", "--gameDir", "--assetIndex"
+    ],
+    // -javaagent / -agentpath files under these folders belong to the launcher (to confirm in VM testing).
+    "okAgentPaths": [ "\\.lunarclient\\", "\\.feather\\", "\\badlion client\\", "\\labymod", "\\.dawn\\" ],
+    // Classpath entries under these folders are normal.
+    "okClasspathPaths": [
+      "\\libraries\\", "\\versions\\", "\\.minecraft\\", "\\prismlauncher\\", "\\polymc\\", "\\multimc\\", "\\atlauncher\\",
+      "\\modrinthapp\\", "\\com.modrinth.theseus\\", "\\curseforge\\", "\\.tlauncher\\", "\\gdlauncher", "\\.technic\\",
+      "\\.lunarclient\\", "\\.feather\\", "\\badlion client\\", "\\labymod", "\\.dawn\\"
+    ],
+    "okTweakClasses": [
+      "optifine.OptiFineTweaker", "optifine.OptiFineForgeTweaker", "net.minecraftforge.fml.common.launcher.FMLTweaker",
+      "cpw.mods.fml.common.launcher.FMLTweaker", "net.minecraft.launchwrapper.VanillaTweaker", "net.minecraft.launchwrapper.AlphaVanillaTweaker",
+      "net.minecraft.launchwrapper.IndevVanillaTweaker"
+    ],
+    // Code under these package prefixes is Minecraft, a loader, Java, a launcher or a common library.
+    "knownPackages": [
+      "java/", "javax/", "jdk/", "sun/", "com/sun/", "org/w3c/", "org/xml/", "org/ietf/", "org/jcp/", "org/omg/", "netscape/",
+      "net/minecraft/", "com/mojang/", "net/fabricmc/", "org/quiltmc/", "net/minecraftforge/", "net/neoforged/", "cpw/mods/",
+      "org/spongepowered/", "com/llamalad7/", "org/objectweb/", "org/lwjgl/", "org/joml/", "io/netty/", "com/google/",
+      "it/unimi/", "org/apache/", "org/slf4j/", "org/jetbrains/", "org/intellij/", "kotlin/", "kotlinx/", "oshi/",
+      "com/ibm/icu/", "com/electronwill/", "com/fasterxml/", "org/yaml/", "org/checkerframework/", "org/codehaus/",
+      "net/jodah/", "org/openjdk/", "com/github/benmanes/", "org/json/", "net/java/", "com/typesafe/", "org/tukaani/",
+      "ca/weblite/", "org/jline/", "org/antlr/", "org/lz4/", "com/jcraft/", "paulscode/", "com/github/oshi/", "io/github/oshi/",
+      "net/sf/jopt", "joptsimple/", "org/prismlauncher/", "org/multimc/", "com/moonsworth/", "net/digitalingot/", "net/labymod/",
+      "optifine/", "net/optifine/", "net/minecraft/launchwrapper/", "org/burningwave/", "com/sun/jna/", "net/java/games/",
+      "org/eclipse/", "org/jspecify/", "net/minecrell/", "org/fusesource/", "com/github/zafarkhaja/", "de/oceanlabs/",
+      "org/lanternpowered/", "io/github/llamalad7/", "com/jcraft/", "de/jcm/", "com/github/jinahya/", "javassist/", "org/ow2/", "org/bouncycastle/", "io/micrometer/", "org/hamcrest/",
+      "org/junit/", "scala/", "org/msgpack/", "com/mumfrey/", "org/graalvm/", "com/oracle/", "org/glassfish/"
+    ],
+    "minClassesPerPackage": 5,
+    "maxClassNames": 300000,
+    "maxListed": 100,
+    // DLLs from these folders inside the game are normal: Windows, drivers, installed programs (overlays),
+    // launcher natives and libraries that unpack DLLs to Temp (LWJGL, JNA).
+    "okModulePaths": [
+      "\\windows\\", "\\program files", "\\programdata\\obs-studio-hook\\", "\\natives", "\\lwjgl", "\\jna",
+      "\\.minecraft\\", "\\.lunarclient\\", "\\.feather\\", "\\prismlauncher\\", "\\modrinthapp\\", "\\com.modrinth.theseus\\",
+      "\\curseforge\\", "\\multimc\\", "\\atlauncher\\", "\\.tlauncher\\", "\\badlion client\\", "\\.dawn\\",
+      "\\appdata\\local\\discord\\", "\\overwolf\\"
+    ],
+    "memoryBudgetSeconds": 25,
+    "maxMemoryBytes": 12884901888
+  },
+  // Stage 6: risk score and timeline. A flag adds points (strong 60, review 15); points combine so the score
+  // never passes 100. Only each check's 2 biggest flags count. Cleanup checks are weighted down because the
+  // recently cleaned score (clean.score) already adds their signs up.
+  "report": {
+    "strongPoints": 60,
+    "reviewPoints": 15,
+    "maxFlagsPerCheck": 2,
+    "checkWeights": {
+      "clean.recyclebin": 0.3, "clean.eventlogs": 0.5, "clean.recent": 0.3, "clean.dns": 0.3
+    },
+    "reviewAt": 15,
+    "strongAt": 60,
+    "timelineHours": 2,
+    "maxTimelineEvents": 150,
+    "mergeWithinMinutes": 2
+  }
+}
