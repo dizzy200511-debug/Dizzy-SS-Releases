@@ -32,4 +32,3 @@ You see the same report staff see.
 | `install.ps1` | The installer above |
 | `latest.json` + `.sig` | Newest version, download address and SHA-256, signed |
 | `rules/rules.json` + `.sig` | Scan rules, signed (the app fetches these when it opens) |
-| `rules/signatures.json` + `.sig` | Detection signatures, signed |
