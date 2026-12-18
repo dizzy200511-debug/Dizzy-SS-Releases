@@ -1,75 +1,44 @@
 # Dizzy SS Tool installer. Run in PowerShell:
 #   irm https://raw.githubusercontent.com/dizzy200511-debug/Dizzy-SS-Releases/main/install.ps1 | iex
 #
-# What it does, and nothing else:
-#   1. Downloads latest.json and checks its signature against the release key below.
-#   2. Downloads DizzySS.exe and checks its SHA-256 against the signed latest.json.
-#   3. Saves it to %LOCALAPPDATA%\DizzySS\DizzySS.exe and starts it.
-# It never runs anything that fails a check, changes no settings and adds no antivirus exclusions.
+# What it does, and nothing else, every time you run it:
+#   1. Closes any running DizzySS.exe and deletes the old copies it left in your temp folder
+#      (and the folder the old C# version used, %LOCALAPPDATA%\DizzySS).
+#   2. Downloads DizzySS.exe from the NEWEST release, so you are always on the latest version.
+#   3. Checks its SHA-256 against the .sha256 file published with the release. If it does not match,
+#      the download is deleted and nothing is started.
+#   4. Starts it as administrator (the Windows prompt asks you first).
+# It does not install anything, does not touch your PowerShell profile, startup entries, scheduled tasks,
+# Windows settings or antivirus exclusions, and leaves nothing running after you close the app.
 
-$ErrorActionPreference = 'Stop'
-$ProgressPreference = 'SilentlyContinue'
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+& {
+    $ErrorActionPreference = 'Stop'
+    $ProgressPreference = 'SilentlyContinue'
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$Repo = 'dizzy200511-debug/Dizzy-SS-Releases'
-$KeyX = 'XeEisvB5L9fW0MV9nQTEpWARm8uQYYLsARg/HvCwXwI='
-$KeyY = '/53y41cmVtsj9tEI5exc+vqgta1ZfmDhTTYnWcXAw6M='
+    $base = 'https://github.com/dizzy200511-debug/Dizzy-SS-Releases/releases/latest/download'
 
-function Write-Step($text) { Write-Host "  $text" -ForegroundColor Magenta }
+    # 1. old copies
+    Get-Process -Name DizzySS -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+    Remove-Item (Join-Path $env:TEMP 'dz[0-9]*'), (Join-Path $env:LOCALAPPDATA 'DizzySS') -Recurse -Force -ErrorAction SilentlyContinue
 
-function Test-DizzySignature([string]$Kind, [byte[]]$Content, [string]$SignatureB64) {
-    $params = New-Object System.Security.Cryptography.ECParameters
-    $params.Curve = [System.Security.Cryptography.ECCurve+NamedCurves]::nistP256
-    $q = New-Object System.Security.Cryptography.ECPoint
-    $q.X = [Convert]::FromBase64String($KeyX)
-    $q.Y = [Convert]::FromBase64String($KeyY)
-    $params.Q = $q
-    $ec = [System.Security.Cryptography.ECDsa]::Create($params)
-    try {
-        $head = [Text.Encoding]::UTF8.GetBytes("DZSS1`n$Kind`n")
-        $data = New-Object byte[] ($head.Length + $Content.Length)
-        [Array]::Copy($head, 0, $data, 0, $head.Length)
-        [Array]::Copy($Content, 0, $data, $head.Length, $Content.Length)
-        return $ec.VerifyData($data, [Convert]::FromBase64String($SignatureB64.Trim()),
-            [System.Security.Cryptography.HashAlgorithmName]::SHA256)
-    } finally { $ec.Dispose() }
+    # 2. newest release, into a fresh folder so nothing stale or locked can get in the way
+    $dir = Join-Path $env:TEMP ('dz' + (Get-Random))
+    New-Item -ItemType Directory -Path $dir | Out-Null
+    $exe = Join-Path $dir 'DizzySS.exe'
+    Invoke-WebRequest -Uri "$base/DizzySS.exe" -OutFile $exe -UseBasicParsing
+
+    # 3. integrity check
+    $text = (Invoke-WebRequest -Uri "$base/DizzySS.exe.sha256" -UseBasicParsing).Content
+    if ($text -is [byte[]]) { $text = [Text.Encoding]::ASCII.GetString($text) }
+    $want = ($text.Trim() -split '\s+')[0].ToUpperInvariant()
+    $got = (Get-FileHash -Path $exe -Algorithm SHA256).Hash.ToUpperInvariant()
+    if ($got -ne $want) {
+        Remove-Item $dir -Recurse -Force -ErrorAction SilentlyContinue
+        throw "The download does not match its published SHA-256. It was deleted and nothing was started."
+    }
+
+    # 4. start
+    Write-Host "Dizzy SS Tool downloaded and verified (SHA-256 $($got.Substring(0,12))...). Starting it."
+    Start-Process -FilePath $exe -Verb RunAs
 }
-
-Write-Host ""
-Write-Host "  DIZZY SS TOOL" -ForegroundColor White
-Write-Host ""
-
-$web = New-Object Net.WebClient
-$web.Headers['User-Agent'] = 'DizzySS-Installer'
-$raw = "https://raw.githubusercontent.com/$Repo/main"
-
-Write-Step "Checking the latest version..."
-$manifestBytes = $web.DownloadData("$raw/latest.json")
-$manifestSig = $web.DownloadString("$raw/latest.json.sig")
-if (-not (Test-DizzySignature 'latest' $manifestBytes $manifestSig)) {
-    throw "The release information is not signed by Dizzy SS. Nothing was installed."
-}
-$manifest = [Text.Encoding]::UTF8.GetString($manifestBytes) | ConvertFrom-Json
-if (-not $manifest.exeUrl.StartsWith('https://')) { throw "Bad download address. Nothing was installed." }
-
-$dir = Join-Path $env:LOCALAPPDATA 'DizzySS'
-New-Item -ItemType Directory -Force -Path $dir | Out-Null
-$target = Join-Path $dir 'DizzySS.exe'
-$download = Join-Path $dir 'DizzySS.download'
-
-Write-Step "Downloading version $($manifest.version)..."
-$web.DownloadFile($manifest.exeUrl, $download)
-
-$hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $download).Hash
-if ($hash -ne $manifest.sha256.ToUpperInvariant()) {
-    Remove-Item -LiteralPath $download -Force
-    throw "The download didn't match its signed checksum, so it was deleted. Try again."
-}
-Write-Step "Signature and checksum OK."
-
-Get-Process -Name 'DizzySS' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $target } | Stop-Process -Force
-Move-Item -LiteralPath $download -Destination $target -Force
-
-Write-Step "Starting Dizzy SS Tool..."
-Start-Process -FilePath $target
-Write-Host ""
